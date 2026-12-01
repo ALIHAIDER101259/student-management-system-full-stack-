@@ -1,0 +1,16 @@
+{
+  "name": "edupilot",
+  "version": "3.0.0",
+  "description": "EduPilot School Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "better-sqlite3": "^12.11.1",
+    "dotenv": "^16.4.7",
+    "express": "^5.0.0"
+  }
+}
