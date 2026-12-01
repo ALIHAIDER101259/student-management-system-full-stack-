@@ -1,0 +1,1235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#635bdb">
+
+    <title>EduPilot | School Management System</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+
+            <div>
+                <h2>EduPilot</h2>
+                <small>School Management</small>
+            </div>
+        </div>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <nav>
+
+            <button class="nav-link active" data-page="dashboard">
+                ▦ Dashboard
+            </button>
+
+            <button class="nav-link" data-page="students">
+                ♙ Students
+            </button>
+
+            <button class="nav-link" data-page="teachers">
+                ♟ Teachers
+            </button>
+
+            <button class="nav-link" data-page="attendance">
+                ✓ Attendance
+            </button>
+
+            <button class="nav-link" data-page="fees">
+                ＄ Fees
+            </button>
+
+            <button class="nav-link" data-page="exams">
+                ▤ Exams & Results
+            </button>
+
+            <button class="nav-link" data-page="timetable">
+                ◷ Timetable
+            </button>
+
+            <button class="nav-link" data-page="ai">
+                ✦ AI Assistant
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-avatar">A</div>
+
+            <div>
+                <strong>Administrator</strong>
+                <small>School Admin</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <p>Welcome to EduPilot Management System</p>
+            </div>
+
+            <div class="top-actions">
+
+                <span class="online-dot">
+                    ● System Online
+                </span>
+
+                <button
+                    class="icon-button"
+                    id="export-btn"
+                    type="button"
+                    title="Export Backup">
+                    ⇩
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             DASHBOARD
+        ========================== -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="welcome">
+
+                <div>
+                    <h1>Welcome back, Administrator 👋</h1>
+
+                    <p>
+                        Here's what's happening in your school today.
+                    </p>
+                </div>
+
+                <span id="today-date"></span>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Students</span>
+
+                    <h2 id="total-students">0</h2>
+
+                    <small id="student-breakdown">
+                        0 active students
+                    </small>
+                </div>
+
+
+                <div class="stat-card">
+                    <span>Total Teachers</span>
+
+                    <h2 id="total-teachers">0</h2>
+
+                    <small>Teaching staff</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <span>Attendance Today</span>
+
+                    <h2 id="attendance-rate">0%</h2>
+
+                    <small id="attendance-summary">
+                        No attendance recorded
+                    </small>
+                </div>
+
+
+                <div class="stat-card">
+                    <span>Pending Fees</span>
+
+                    <h2 id="pending-fees">Rs. 0</h2>
+
+                    <small id="paid-fees">
+                        Paid: Rs. 0
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD CONTENT -->
+
+            <div class="content-grid">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <h3>Recent Students</h3>
+
+                        <button
+                            class="text-btn"
+                            type="button"
+                            data-page="students">
+                            View all →
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Roll No.</th>
+                                    <th>Class</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dashboard-students">
+                                <tr>
+                                    <td colspan="4">Loading students...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="panel quick-panel">
+
+                    <h3>Quick Actions</h3>
+
+                    <button type="button" data-page="students">
+                        ＋ Add New Student
+                    </button>
+
+                    <button type="button" data-page="teachers">
+                        ＋ Add New Teacher
+                    </button>
+
+                    <button type="button" data-page="attendance">
+                        ✓ Mark Attendance
+                    </button>
+
+                    <button type="button" data-page="exams">
+                        ＋ Add Exam Result
+                    </button>
+
+                    <button type="button" data-page="ai">
+                        ✦ Ask AI Assistant
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACADEMIC OVERVIEW -->
+
+            <div class="panel">
+
+                <h3>Academic Overview</h3>
+
+                <div class="stats-grid overview-grid">
+
+                    <div>
+                        <span>Exam Records</span>
+                        <h2 id="exam-count">0</h2>
+                    </div>
+
+                    <div>
+                        <span>Fee Records</span>
+                        <h2 id="fee-count">0</h2>
+                    </div>
+
+                    <div>
+                        <span>Timetable Entries</span>
+                        <h2 id="timetable-count">0</h2>
+                    </div>
+
+                    <div>
+                        <span>School Classes</span>
+                        <h2 id="class-count">0</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             STUDENTS
+        ========================== -->
+
+        <section id="students" class="page">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Student Management</h2>
+
+                    <p>
+                        Add, search and manage student records.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- ADD STUDENT -->
+
+            <div class="panel">
+
+                <h3>Add Student</h3>
+
+                <form id="student-form" class="form-grid">
+
+                    <input
+                        id="student-name"
+                        type="text"
+                        placeholder="Student full name"
+                        required
+                    >
+
+                    <input
+                        id="student-roll"
+                        type="text"
+                        placeholder="Roll number (2-5 characters)"
+                        minlength="2"
+                        maxlength="5"
+                        pattern="[a-zA-Z0-9]{2,5}"
+                        required
+                    >
+
+                    <input
+                        id="student-class"
+                        type="text"
+                        placeholder="Class e.g. 10th"
+                        required
+                    >
+
+                    <input
+                        id="student-email"
+                        type="email"
+                        placeholder="Email address"
+                    >
+
+                    <input
+                        id="student-phone"
+                        type="tel"
+                        placeholder="Phone number (11 digits)"
+                        maxlength="11"
+                        inputmode="numeric"
+                    >
+
+                    <select id="student-status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+
+                    <div class="form-actions">
+
+                        <button
+                            class="primary-btn"
+                            type="submit">
+                            ＋ Add Student
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- STUDENT TABLE -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>All Students</h3>
+
+                    <input
+                        class="search-input"
+                        id="student-search"
+                        type="search"
+                        placeholder="Search name, roll, class..."
+                    >
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Roll No.</th>
+                                <th>Class</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="students-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TEACHERS
+        ========================== -->
+
+        <section id="teachers" class="page">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Teacher Management</h2>
+
+                    <p>
+                        Manage teaching staff and assigned classes.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- ADD TEACHER -->
+
+            <div class="panel">
+
+                <h3>Add Teacher</h3>
+
+                <form id="teacher-form" class="form-grid">
+
+                    <input
+                        id="teacher-name"
+                        type="text"
+                        placeholder="Teacher full name"
+                        required
+                    >
+
+                    <input
+                        id="teacher-subject"
+                        type="text"
+                        placeholder="Subject"
+                        required
+                    >
+
+                    <input
+                        id="teacher-class"
+                        type="text"
+                        placeholder="Assigned class e.g. 10th"
+                        required
+                    >
+
+                    <input
+                        id="teacher-email"
+                        type="email"
+                        placeholder="Teacher email"
+                    >
+
+                    <input
+                        id="teacher-phone"
+                        type="tel"
+                        placeholder="Phone number (11 digits)"
+                        maxlength="11"
+                        inputmode="numeric"
+                    >
+
+                    <div class="form-actions">
+
+                        <button
+                            class="primary-btn"
+                            type="submit">
+                            ＋ Add Teacher
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- TEACHERS TABLE -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>All Teachers</h3>
+
+                    <input
+                        id="teacher-search"
+                        class="search-input"
+                        type="search"
+                        placeholder="Search teachers..."
+                    >
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Subject</th>
+                                <th>Class</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="teachers-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ATTENDANCE
+        ========================== -->
+
+        <section id="attendance" class="page">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Attendance Management</h2>
+
+                    <p>
+                        Register students and mark daily attendance.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- REGISTER STUDENT -->
+
+            <div class="panel">
+
+                <h3>Register New Student</h3>
+
+                <p>
+                    Add a new student directly from attendance.
+                </p>
+
+                <form
+                    id="attendance-student-form"
+                    class="form-grid">
+
+                    <input
+                        id="attendance-new-name"
+                        placeholder="Student full name"
+                        required
+                    >
+
+                    <input
+                        id="attendance-new-roll"
+                        placeholder="Roll number"
+                        minlength="2"
+                        maxlength="5"
+                        required
+                    >
+
+                    <input
+                        id="attendance-new-class"
+                        placeholder="Class e.g. 10th"
+                        required
+                    >
+
+                    <input
+                        id="attendance-new-email"
+                        type="email"
+                        placeholder="Email address"
+                    >
+
+                    <input
+                        id="attendance-new-phone"
+                        type="tel"
+                        placeholder="Phone number (11 digits)"
+                        maxlength="11"
+                        inputmode="numeric"
+                    >
+
+                    <select id="attendance-new-status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+
+                    <div class="form-actions">
+
+                        <button
+                            class="primary-btn"
+                            type="submit">
+                            ＋ Register Student
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- MARK ATTENDANCE -->
+
+            <div class="panel">
+
+                <h3>Mark Attendance</h3>
+
+                <div class="form-grid">
+
+                    <input
+                        type="date"
+                        id="attendance-date"
+                        required
+                    >
+
+                    <select id="attendance-class" required>
+                        <option value="">Select class</option>
+                    </select>
+
+                </div>
+
+
+                <div
+                    id="attendance-students"
+                    class="attendance-list">
+
+                    <p>Select a class to load students.</p>
+
+                </div>
+
+
+                <button
+                    id="save-attendance"
+                    class="primary-btn"
+                    type="button">
+
+                    ✓ Save Attendance
+
+                </button>
+
+            </div>
+
+
+            <!-- ATTENDANCE RECORDS -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>Attendance Records</h3>
+
+                    <input
+                        id="attendance-search"
+                        class="search-input"
+                        type="search"
+                        placeholder="Search attendance..."
+                    >
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Student</th>
+                                <th>Roll No.</th>
+                                <th>Class</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="attendance-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FEES
+        ========================== -->
+
+        <section id="fees" class="page">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Fee Management</h2>
+
+                    <p>
+                        Manage student payments and outstanding dues.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- ADD FEE -->
+
+            <div class="panel">
+
+                <h3>Add Fee Record</h3>
+
+                <form id="fee-form" class="form-grid">
+
+                    <select id="fee-student" required>
+                        <option value="">Select student</option>
+                    </select>
+
+                    <input
+                        id="fee-amount"
+                        type="number"
+                        min="1"
+                        placeholder="Fee amount (Rs.)"
+                        required
+                    >
+
+                    <input
+                        id="fee-month"
+                        type="text"
+                        placeholder="Month e.g. November"
+                        required
+                    >
+
+                    <select id="fee-status">
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+
+                    <div class="form-actions">
+
+                        <button
+                            class="primary-btn"
+                            type="submit">
+                            Save Fee Record
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- FEE RECORDS -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>Fee Records</h3>
+
+                    <div class="filters">
+
+                        <select id="fee-filter">
+                            <option value="">All Payments</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Unpaid">Unpaid</option>
+                        </select>
+
+                        <input
+                            id="fee-search"
+                            class="search-input"
+                            type="search"
+                            placeholder="Search fee records..."
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Amount</th>
+                                <th>Month</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="fees-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             EXAMS & RESULTS
+        ========================== -->
+
+        <section id="exams" class="page">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Exams & Results</h2>
+
+                    <p>
+                        Manage marks, grades and student performance.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- ADD EXAM RESULT -->
+
+            <div class="panel">
+
+                <h3>Add Exam Result</h3>
+
+                <form id="exam-form" class="form-grid">
+
+                    <select id="exam-student" required>
+                        <option value="">Select student</option>
+                    </select>
+
+                    <input
+                        id="exam-subject"
+                        placeholder="Subject"
+                        required
+                    >
+
+                    <input
+                        id="exam-marks"
+                        type="number"
+                        min="0"
+                        placeholder="Obtained marks"
+                        required
+                    >
+
+                    <input
+                        id="exam-total"
+                        type="number"
+                        min="1"
+                        placeholder="Total marks"
+                        required
+                    >
+
+                    <input
+                        id="exam-name"
+                        placeholder="Exam name e.g. Mid Term"
+                        required
+                    >
+
+                    <div class="form-actions">
+
+                        <button
+                            class="primary-btn"
+                            type="submit">
+                            Save Exam Result
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- RESULTS TABLE -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>Student Results</h3>
+
+                    <input
+                        id="exam-search"
+                        class="search-input"
+                        type="search"
+                        placeholder="Search student, roll, subject..."
+                    >
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Roll No.</th>
+                                <th>Exam</th>
+                                <th>Subject</th>
+                                <th>Marks</th>
+                                <th>Total</th>
+                                <th>Percentage</th>
+                                <th>Grade</th>
+                                <th>Result</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="exams-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TIMETABLE
+        ========================== -->
+
+        <section id="timetable" class="page">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Class Timetable</h2>
+
+                    <p>
+                        Create and manage school schedules.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- ADD TIMETABLE -->
+
+            <div class="panel">
+
+                <h3>Add Timetable Entry</h3>
+
+                <form id="timetable-form" class="form-grid">
+
+                    <input
+                        id="tt-class"
+                        placeholder="Class e.g. 10th"
+                        required
+                    >
+
+                    <select id="tt-day" required>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                    </select>
+
+                    <input
+                        id="tt-subject"
+                        placeholder="Subject"
+                        required
+                    >
+
+                    <input
+                        id="tt-teacher"
+                        placeholder="Teacher name"
+                        required
+                    >
+
+                    <input
+                        id="tt-time"
+                        type="text"
+                        placeholder="9:00 AM - 10:00 AM"
+                        required
+                    >
+
+                    <div class="form-actions">
+
+                        <button
+                            class="primary-btn"
+                            type="submit">
+                            ＋ Add Schedule
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- TIMETABLE RECORDS -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>Schedule Records</h3>
+
+                    <div class="filters">
+
+                        <select id="tt-day-filter">
+
+                            <option value="">All Days</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+
+                        </select>
+
+                        <input
+                            id="tt-search"
+                            class="search-input"
+                            type="search"
+                            placeholder="Search timetable..."
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Day</th>
+                                <th>Subject</th>
+                                <th>Teacher</th>
+                                <th>Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="timetable-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             AI ASSISTANT
+        ========================== -->
+
+        <section id="ai" class="page">
+
+            <div class="ai-header">
+
+                <div class="ai-symbol">✦</div>
+
+                <div>
+                    <h2>EduPilot AI Assistant</h2>
+
+                    <p>
+                        Powered by Google Gemini AI
+                    </p>
+                </div>
+
+                <span class="ai-status">
+                    ● AI Assistant
+                </span>
+
+            </div>
+
+
+            <div class="ai-chat panel">
+
+
+                <!-- CHAT MESSAGES -->
+
+                <div id="chat-messages" class="chat-messages">
+
+                    <div class="message assistant-message">
+
+                        <strong>EduPilot AI</strong>
+
+                        <p>
+                            Assalam-o-Alaikum! 👋
+                            I'm your school assistant.
+
+                            Ask me about students, teachers,
+                            attendance, fees, exams, timetables
+                            or educational topics.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUGGESTIONS -->
+
+                <div class="suggestions">
+
+                    <button
+                        class="suggestion"
+                        type="button">
+                        How many students are active?
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        type="button">
+                        Show pending fee details
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        type="button">
+                        How can I improve student performance?
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        type="button">
+                        Create a school improvement plan
+                    </button>
+
+                </div>
+
+
+                <!-- CHAT INPUT -->
+
+                <form id="ai-form" class="chat-form">
+
+                    <textarea
+                        id="ai-input"
+                        rows="1"
+                        placeholder="Ask anything about your school..."
+                        required
+                    ></textarea>
+
+                    <button
+                        class="primary-btn"
+                        type="submit"
+                        id="ai-send">
+
+                        Send ➤
+
+                    </button>
+
+                </form>
+
+
+                <small class="privacy-note">
+                    AI responses may contain mistakes.
+                    Verify important school records.
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 EduPilot School Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST NOTIFICATION -->
+
+<div id="toast" class="toast"></div>
+
+
+<!-- FRONTEND JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
